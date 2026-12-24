@@ -1,6 +1,6 @@
 # Draaiboek
 
-*Also in [English](playbook.md). De technische stappen staan in de [README](../README.md).*
+*Also in [English](playbook.md). De technische stappen staan in de [Engelse installatiegids](setup.md).*
 
 Je hebt één organisator nodig, een pak zwarte stiften, geprinte bladen, een schoendoos en ongeveer drie weken. Een spel met 10 tot 20 tekeningen werkt goed. Met meer wordt het bord druk en duurt het raden langer.
 

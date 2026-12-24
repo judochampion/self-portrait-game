@@ -7,7 +7,7 @@
       name: 'Name:', ok: 'My drawing and my profile photo may be used in this game, and both are deleted afterwards.',
       fair: "Keep it fair: don't show your drawing to anyone!", hand: 'Hand in your sheet {handIn} by {handInBy}. Your personal code for the game follows later.',
       sub: 'Can you recognise your colleagues when they draw themselves?',
-      s1: 'Get a sheet {getSheet}. Taking part costs {price}.', s2: 'Draw yourself with a black marker. No name, no text.', s3: 'Hand it in {handIn}, by {handInBy}. Tell no one which one is yours!', s4: 'Then match every drawing to the right colleague, online.',
+      s1: 'Get a sheet {getSheet}. Taking part costs {price}.', s2: 'Draw yourself with a black marker. No name, no text.', s3: 'Drop it {handIn}, by {handInBy}. Tell no one which one is yours!', s4: 'Then match every drawing to the right colleague, online.',
       when: 'The game is open from {opens} to {closes}.', cause: 'All proceeds go to {charity}.'
     },
     nl: {
