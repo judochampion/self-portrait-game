@@ -10,7 +10,7 @@ Each company runs its own copy. Photos, names and answers stay with you.
 
 ## Try it in two minutes
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 22.13 or newer.
 
     npm install
     npm run demo
@@ -21,7 +21,7 @@ Open http://localhost:8091 and log in with one of the codes in the terminal. The
 
 Start with the [playbook](docs/playbook.md): timeline, consent, rules and what to delete afterwards. The technical part is short:
 
-1. **Fill in `config.json`**: name, charity, opening hours, language (`en`, `nl` or `pt`). Include the time zone in the dates.
+1. **Fill in `config.json`**: name, charity, opening hours, language (`en`, `nl` or `pt`). Include the time zone in the dates. `url` is the address of your game. It goes into every message, so fill in the real one before you send them. You can run step 4 again after you change it: the codes stay the same.
 2. **Print** `/sheet` (the drawing sheet, `?n=15` for 15 copies) and `/poster` from the demo, at 100% scale. They use the texts and dates from `config.json`.
 3. **Run `npm run prepare-game`** once. It makes `input/photos` and `input/drawings`. Put one photo and one scanned drawing per person in them, with the same file name: `First Last.jpg`. Scan only the inside of the frame.
 4. **Run `npm run prepare-game` again.** It makes the game, plus a message with a personal code for every player in `private/messages.txt`.
@@ -53,15 +53,22 @@ Colleagues on the same network open `http://<server>:8091`. Without https, codes
 
 ### On Netlify
 
+You need a [Netlify](https://www.netlify.com) account. Create the project once:
+
+    npx netlify-cli login
+    npx netlify-cli sites:create
+
+This shows the address and the project ID. Put the address in `config.json` as `url` and run `npm run prepare-game` again. Then put the game online:
+
     npm run build:netlify
     cd private/deploy
-    npx netlify-cli deploy --prod
+    npx netlify-cli deploy --prod --site <project ID>
 
-The first time, let it create a new project. To test first, build with `npm run build:netlify -- --test-minutes 60` and deploy **without** `--prod`. Then build again without that option.
+To test first, build with `npm run build:netlify -- --test-minutes 60` and deploy **without** `--prod`. Then build again without that option.
 
 Answers are stored in Frankfurt. The game's code runs with the photos in Netlify's default region, which is in the United States unless you pay for a plan where you can choose. If that's a problem for you, use your own server.
 
-This route was tested against a local copy of Netlify's storage, not yet on a live Netlify site. If something fails, please open an issue.
+Expect about a second to log in or save a guess, because the code and the answers are on different continents.
 
 Never connect a repository that contains `input/` or `private/`. Git ignores both folders, so keep it that way.
 

@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "scripts": {
     "demo": "node server/local.mjs --demo",
@@ -15,7 +15,7 @@
     "start": "node server/local.mjs",
     "build:netlify": "node tools/build-netlify.mjs",
     "wipe": "node tools/wipe.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/game.test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.15",

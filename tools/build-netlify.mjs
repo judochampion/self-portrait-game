@@ -14,7 +14,8 @@ const i = process.argv.indexOf('--test-minutes'), minutes = i >= 0 ? +process.ar
 if (i >= 0 && !(minutes > 0)) { console.error('--test-minutes needs a number, for example: --test-minutes 60'); process.exit(1); }
 if (!fs.existsSync(path.join(PRIV, 'game.json'))) { console.error('No game yet. Run "npm run prepare-game" first.'); process.exit(1); }
 
-let config = loadConfig(path.join(ROOT, 'config.json'));
+const planned = loadConfig(path.join(ROOT, 'config.json'));
+let config = planned;
 if (minutes) config = { ...config, opensAt: new Date(Date.now() - 60e3).toISOString(), closesAt: new Date(Date.now() + minutes * 60e3).toISOString() };
 const read = f => fs.readFileSync(path.join(PRIV, f), 'utf8').trim();
 const game = JSON.parse(read('game.json'));
@@ -27,7 +28,7 @@ fs.mkdirSync(FN, { recursive: true });
 fs.cpSync(path.join(ROOT, 'public'), path.join(OUT, 'publish'), { recursive: true });
 for (const [from, to] of [['netlify.mjs', 'game.mjs'], ['app.mjs', 'app.mjs'], ['score.mjs', 'score.mjs']]) fs.copyFileSync(path.join(ROOT, 'server', from), path.join(FN, to));
 
-const data = { CONFIG: config, GAME: game, SECRET: read('secret.txt'), ADMIN: read('admin.txt'), STORE: minutes ? 'test-' + crypto.randomBytes(4).toString('hex') : 'game', TEST: !!minutes, MEDIA: media };
+const data = { CONFIG: config, PLANNED: planned, GAME: game, SECRET: read('secret.txt'), ADMIN: read('admin.txt'), STORE: minutes ? 'test-' + crypto.randomBytes(4).toString('hex') : 'game', TEST: !!minutes, MEDIA: media };
 fs.writeFileSync(path.join(FN, 'data.mjs'), Object.entries(data).map(([k, v]) => `export const ${k} = ${JSON.stringify(v)};\n`).join(''));
 
 fs.writeFileSync(path.join(OUT, 'publish', '_redirects'), '/admin  /admin.html  200\n/sheet  /sheet.html  200\n/poster  /poster.html  200\n');
@@ -40,6 +41,7 @@ fs.writeFileSync(path.join(OUT, 'publish', '_headers'), `/*
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
   Cache-Control: no-cache
 `);
-fs.writeFileSync(path.join(OUT, 'netlify.toml'), '[build]\n  publish = "publish"\n  functions = "functions"\n[functions]\n  node_bundler = "esbuild"\n');
+// The command does nothing, but without one Netlify guesses: it takes config.json for a Hugo site.
+fs.writeFileSync(path.join(OUT, 'netlify.toml'), '[build]\n  command = "echo Nothing to build"\n  publish = "publish"\n  functions = "functions"\n[functions]\n  node_bundler = "esbuild"\n');
 
 console.log(`Built private/deploy with ${Object.keys(media).length} pictures. Open from ${config.opensAt} to ${config.closesAt}${minutes ? ' (TEST: deploy WITHOUT --prod)' : ''}.`);

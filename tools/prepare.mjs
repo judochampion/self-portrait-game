@@ -44,7 +44,8 @@ const yes = (v, d) => { const s = String(v ?? '').trim().toLowerCase(); return s
 const photoDir = path.join(IN, 'photos'), drawingDir = path.join(IN, 'drawings');
 if (!fs.existsSync(photoDir) || !fs.existsSync(drawingDir)) {
   fs.mkdirSync(photoDir, { recursive: true }); fs.mkdirSync(drawingDir, { recursive: true });
-  stop('Made input/photos and input/drawings. Put the files in, named "First Last.jpg", and run this again.');
+  console.log('Made input/photos and input/drawings. Put the files in, named "First Last.jpg", and run this again.');
+  process.exit(0);
 }
 const photos = byName(photoDir), drawings = byName(drawingDir);
 const csvFile = path.join(IN, 'players.csv');
@@ -121,4 +122,5 @@ const noPhoto = [...drawings.keys()].filter(n => !photos.has(n));
 if (noPhoto.length) console.log(`WARNING, drawing without a photo, NOT in the game: ${list(noPhoto)}. Check the spelling.`);
 const unknown = [...rows.keys()].filter(n => !photos.has(n));
 if (unknown.length) console.log(`WARNING, in players.csv but no photo: ${list(unknown)}.`);
+if (/example\.com/.test(config.url)) console.log('WARNING, "url" in config.json is still the example address, and it is in every message. Fill in the real one and run this again. The codes stay the same.');
 console.log('Codes and messages: private/messages.txt. Your organiser code: private/admin.txt.');
