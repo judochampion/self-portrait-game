@@ -1,0 +1,16 @@
+{
+ "players": [
+  { "id": "demo1", "name": "Milo Marker", "face": "cr59xZyVExTl", "drawing": "8JlBWbyx0q79", "bonus": 1, "guesses": true, "canWin": true, "code": "FOX-10001" },
+  { "id": "demo2", "name": "Rocco Doodle", "face": "eooCXi7XIRqx", "drawing": "5SpEcEESAxby", "bonus": 0, "guesses": true, "canWin": true, "code": "OWL-10002" },
+  { "id": "demo3", "name": "Fay Fineliner", "face": "ccEQ9743ly27", "drawing": "qzwBQLE3lDr6", "bonus": 0, "guesses": true, "canWin": true, "code": "BEAR-10003" },
+  { "id": "demo4", "name": "Skye Sketch", "face": "Nk5rCVy9uDoM", "drawing": "4PkDjGV6gHyl", "bonus": 1, "guesses": true, "canWin": true, "code": "WOLF-10004" }
+ ],
+ "guessersOnly": [
+  { "id": "demo5", "name": "Papa Palette", "face": "xpv9PKHmkT5R", "guesses": true, "canWin": true, "code": "LYNX-10005" },
+  { "id": "demo6", "name": "Iris Inkwell", "face": "I0RYjtV1dsUt", "guesses": true, "canWin": true, "code": "HARE-10006" }
+ ],
+ "decoys": [
+  { "id": "demo7", "name": "Carl Crayon", "face": "fTrUfB5f6hjo" },
+  { "id": "demo8", "name": "Paula Pencil", "face": "KlRk5nDgkZzS" }
+ ]
+}

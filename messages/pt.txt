@@ -1,0 +1,17 @@
+Olá {first}!
+
+Está quase na hora de adivinhar quem desenhou quem. O jogo está aberto de {opens} a {closes}.
+
+O teu código pessoal: {code}
+Joga aqui: {url}
+
+Vais ver {drawings} autorretratos e {faces} fotos. Liga cada desenho ao colega que o fez. Se fizeste um desenho, o teu já está ligado. Funciona melhor num portátil.
+
+Algumas regras:
+- Tudo é guardado automaticamente. Carrega em "I'm done" quando estiveres satisfeito: o relógio para.
+- Ganha quem tiver mais ligações certas. Em caso de empate, ganha o mais rápido.
+- Joga limpo: não digas a ninguém qual é o teu desenho, e não uses capturas de ecrã, IA nem ajuda de outros.
+- O código é só para ti.
+
+Obrigado por apoiares {charity}!
+{organiser}

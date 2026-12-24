@@ -1,0 +1,6 @@
+node_modules/
+.netlify/
+
+# Real people: photos, drawings, names, codes and answers. Never commit these.
+/input/
+/private/

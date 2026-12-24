@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Organiser</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="game.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="vote-page">
+  <header class="vbar">
+    <div class="vbar-inner">
+      <span class="brand"><img src="assets/brand/logo-mark.svg" alt="" width="34" height="34" /><span>Organiser</span></span>
+      <span class="test-flag" id="testFlag" hidden>TEST DATA</span>
+      <span class="who" id="phase"></span>
+    </div>
+  </header>
+  <main class="admin">
+    <section id="login" class="card narrow-card" hidden>
+      <h1>Organiser</h1>
+      <form id="loginForm" class="code-form" autocomplete="off">
+        <label for="code" class="sr">Admin code</label>
+        <input id="code" placeholder="ADMIN-…" required />
+        <button class="btn primary big" type="submit">Open</button>
+      </form>
+      <p class="error" id="err" role="alert"></p>
+    </section>
+
+    <div id="view" hidden>
+      <div class="row toolbar"><button class="btn secondary small" id="refresh" type="button">Refresh</button><span class="muted" id="summary"></span></div>
+
+      <section class="card">
+        <h2>Progress</h2>
+        <div class="table-wrap"><table class="t" id="progress"><thead><tr><th>Player</th><th>Opened</th><th>Last change</th><th>Done</th><th>Linked</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Sharpest eye</h2>
+        <p class="muted small">Most right links. Someone who made a drawing and played gets their own drawing as 1 right. Tie: the shortest time from Start to the last "I'm done".</p>
+        <div class="table-wrap"><table class="t" id="eye"><thead><tr><th>#</th><th>Player</th><th>Right</th><th>Linked</th><th>Time</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Best self-portrait</h2>
+        <p class="muted small">Times recognised + bonus points from players.csv + 1 for playing. With a tie at the top, you decide (see the playbook for a fun playoff).</p>
+        <p class="tie-note" id="tieNote" hidden></p>
+        <div class="reveal" id="portraits"></div>
+      </section>
+    </div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

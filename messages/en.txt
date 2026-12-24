@@ -1,0 +1,17 @@
+Hi {first}!
+
+It's almost time to guess who drew who. The game is open from {opens} to {closes}.
+
+Your personal code: {code}
+Play here: {url}
+
+You'll see {drawings} self-portraits and {faces} photos. Match each drawing to the colleague who drew it. If you made a drawing, yours is already matched. It works best on a laptop.
+
+A few house rules:
+- Everything saves by itself. Press "I'm done" when you're happy: that stops your clock.
+- Most right matches wins. Is it a tie? Then the fastest player wins.
+- Keep it fair: don't tell anyone which drawing is yours, and don't use screenshots, AI or help from others.
+- Your code is only for you.
+
+Thank you for supporting {charity}!
+{organiser}

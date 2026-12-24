@@ -1,0 +1,17 @@
+.admin { max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; display: grid; gap: 24px; }
+.admin h2 { font-size: 28px; }
+.toolbar { align-items: center; }
+.t { width: 100%; border-collapse: collapse; font-size: 16px; }
+.t th, .t td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--gray-200); }
+.t th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-500); }
+.t tr.win td { background: var(--sun-50); font-weight: 700; }
+.t tr.out td { color: var(--gray-500); }
+.reveal { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.rv { border: 2.5px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; position: relative; }
+.rv.win { box-shadow: 0 0 0 4px var(--sun); }
+.rv img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.rv .pair { display: grid; grid-template-columns: 1fr 1fr; }
+.rv .meta { padding: 8px 10px; font-size: 14px; line-height: 1.35; }
+.rv .meta b { display: block; font-size: 15px; }
+.rv .rank { position: absolute; top: 6px; left: 6px; background: var(--accent-600); color: #fff; font: 700 13px/1 var(--sans); border-radius: 999px; padding: 5px 9px; }
+.tie-note { background: var(--coral-50); border: 2px solid var(--coral); border-radius: 12px; padding: 10px 14px; font-weight: 600; }

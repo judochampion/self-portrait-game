@@ -1,0 +1,17 @@
+Hoi {first}!
+
+Tijd om te raden wie wie tekende. Het spel is open van {opens} tot {closes}.
+
+Jouw persoonlijke code: {code}
+Speel hier: {url}
+
+Je krijgt {drawings} zelfportretten en {faces} foto's te zien. Koppel elke tekening aan de collega die ze maakte. Heb je zelf getekend? Dan is jouw tekening al gekoppeld. Spelen gaat het best op een laptop.
+
+Een paar huisregels:
+- Alles wordt vanzelf bewaard. Klik op "I'm done" als je tevreden bent: dan stopt je klok.
+- De meeste juiste koppels wint. Is het gelijk? Dan wint de snelste.
+- Speel eerlijk: vertel niemand welke tekening van jou is, en gebruik geen screenshots, AI of hulp van anderen.
+- Je code is alleen voor jou.
+
+Bedankt om {charity} te steunen!
+{organiser}

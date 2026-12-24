@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Who drew who?</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body class="vote-page">
+  <header class="vbar">
+    <div class="vbar-inner">
+      <span class="brand"><img src="assets/brand/logo-mark.svg" alt="" width="34" height="34" /><span data-cfg="title">Who drew who?</span></span>
+      <span class="test-flag" id="testFlag" hidden>TEST DATA</span>
+      <span class="who" id="who"></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. code -->
+    <section class="screen" id="login" hidden>
+      <div class="card narrow-card">
+        <h1 data-t="login_h">Can you recognise everyone?</h1>
+        <p class="muted" data-t="login_p">Enter the personal voting code you received.</p>
+        <form id="loginForm" class="code-form" autocomplete="off">
+          <label for="code" class="sr">Voting code</label>
+          <input id="code" name="code" placeholder="FOX-1234" maxlength="20" spellcheck="false" autocapitalize="characters" required />
+          <button class="btn primary big" type="submit" data-t="login_b">Let me in</button>
+        </form>
+        <p class="error" id="loginErr" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- 2. before opening time -->
+    <section class="screen" id="before" hidden>
+      <div class="card narrow-card center">
+        <h1 data-t="before_h">Almost there</h1>
+        <p class="lead" data-t="before_p1">Voting opens on <b id="opensAt"></b>.</p>
+        <p class="muted" data-t="before_p2">Keep your code. Come back then, the board will be waiting for you.</p>
+      </div>
+    </section>
+
+    <!-- 3. rules, then start -->
+    <section class="screen" id="intro" hidden>
+      <div class="card narrow-card">
+        <p class="eyebrow" data-t="eyebrow">Before you start</p>
+        <h1 data-t="intro_h">Hi <span id="firstName"></span>!</h1>
+        <ul class="rules">
+          <li data-t="r1"><b>Link each drawing to the colleague who drew it.</b> Click a drawing, then a face. Each face goes with one drawing at most. Your own drawing is already linked. Changed your mind? Pick again, or use the ✕ under a drawing.</li>
+          <li data-t="r2" class="extra-faces"><b>Careful: <span data-cfg="total"></span> drawings, <span data-cfg="faces"></span> faces.</b> Not everyone on the board made a drawing.</li>
+          <li data-t="r3"><b>Zoom in</b> with the 🔍 on any drawing or face. Pick a drawing first, then zoom in on a face to see them side by side.</li>
+          <li data-t="r4"><b>Everything saves by itself.</b></li>
+          <li data-t="r5"><b>Sharpest eye</b> = most right links. Tied? Then the <b>fastest</b> wins.</li>
+          <li data-t="r6"><b>Keep it fair.</b> Don't tell anyone which drawing is yours. No screenshots, no AI, no help from others.</li>
+        </ul>
+        <div class="timebox">
+          <p class="timebox-title" data-t="tb_title">⏱ How your time works</p>
+          <p class="tl-eg" data-t="tb_eg">Example:</p>
+          <div class="tline" aria-hidden="true">
+            <div class="tl-brace up"><span data-t="tl_up">Not opened again? <b>Your time = 14 min</b></span></div>
+            <span class="tl-pt start">▶<small>9:05 Start</small></span>
+            <span class="tl-run"><span data-t="tl_link">linking</span></span>
+            <span class="tl-pt stop">⏸<small>9:19 I'm done</small></span>
+            <span class="tl-gap"><span data-t="tl_closed">board closed</span></span>
+            <span class="tl-pt again">👀<small data-t="tl_again">9:35 open again</small></span>
+            <span class="tl-run late"><span data-t="tl_look">looking</span></span>
+            <span class="tl-pt stop end">⏸<small>9:39 I'm done</small></span>
+            <div class="tl-brace down"><span data-t="tl_down">Opened again at 9:35? <b>Your time = 34 min</b> (9:05 → 9:39)</span></div>
+          </div>
+          <ul class="timebox-list">
+            <li data-t="tb1">Your time starts when you press <b>Start</b>. You'll see the clock at the top of the board.</li>
+            <li data-t="tb2">Press <b>I'm done</b> when you're happy: the clock stops and the board closes. Thinking counts too.</li>
+            <li data-t="tb3">Open the board again, <b>even just to look</b>, and your time becomes <b>Start until your last I'm done</b>, the time in between included. We'll warn you first.</li>
+            <li data-t="tb4">After <b class="closesAt"></b> you can log in again to see your final score.</li>
+          </ul>
+        </div>
+        <button class="btn primary big" id="startBtn" type="button" data-t="start_b">▶ Start: show me the drawings</button>
+        <p class="muted small" data-t="ready">Ready? Your time starts now.</p>
+      </div>
+    </section>
+
+    <!-- 4. the game -->
+    <section class="screen" id="board" hidden>
+      <div class="gamebar">
+        <div class="gamebar-inner">
+          <span class="test-flag" id="testFlag2" hidden>TEST</span>
+          <span class="clock" id="clock"><span class="clock-icon" id="clockIcon" aria-hidden="true">⏱</span><span class="clock-time" id="clockTime">0:00</span><span class="clock-label" id="clockLabel">your time · running</span></span>
+          <span class="count" id="progress" aria-live="polite"></span>
+          <span class="hint" id="hint"></span>
+          <span class="gnote" id="note" role="status" hidden><span id="noteText"></span> <button type="button" class="gnote-undo" id="noteUndo" data-t="undo">Undo</button></span>
+          <span class="saved" id="saved" aria-live="polite"></span>
+          <button class="btn secondary small" id="doneBtn" type="button" disabled>I'm done ✓</button>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="col">
+          <h2 class="col-title" data-t="col_d">Drawings <span class="col-note">· click one, then its author</span></h2>
+          <div class="grid" id="drawings" role="list"></div>
+        </div>
+        <div class="col">
+          <div class="col-head">
+            <h2 class="col-title" data-t="col_f"><span id="faceCount"></span> colleagues <span class="col-note">· pick who drew it</span></h2>
+            <div class="filter">
+              <label for="faceFilter" class="sr">Filter colleagues by name</label>
+              <input id="faceFilter" type="search" placeholder="Filter on name…" autocomplete="off" spellcheck="false" />
+              <button type="button" class="filter-x" id="faceFilterX" aria-label="Clear filter" hidden>✕</button>
+            </div>
+          </div>
+          <div class="grid" id="faces" role="list"></div>
+          <p class="no-match" id="noMatch" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. done -->
+    <section class="screen" id="done" hidden>
+      <div class="card narrow-card center">
+        <p class="big-check" aria-hidden="true">✓</p>
+        <h1 data-t="done_h">All saved!</h1>
+        <p class="lead" data-t="done_lead"><b id="doneLinked"></b> linked · your time <b id="doneTime"></b></p>
+        <p class="muted" data-t="done_p">⏸ Your clock has stopped. You can close this page now.</p>
+        <p class="muted small" data-t="done_small">Opening your links again, even just to look, restarts your clock. After <b class="closesAt"></b> you'll see your final score here.</p>
+        <div class="row center-row"><button class="btn secondary" id="backBtn" type="button" data-t="back_b">⏱ Open my links again (restarts the clock)</button></div>
+      </div>
+    </section>
+
+    <!-- 5. after closing time -->
+    <section class="screen" id="closed" hidden>
+      <div class="card results-card center">
+        <h1 data-t="closed_h">Voting is closed</h1>
+        <p class="lead" id="closedResult" hidden data-t="closed_res">Your final score: <b id="closedRight"></b> right · your time <b id="closedTime"></b></p>
+        <p class="lead" data-t="thanks">Thanks for playing, and for supporting <span data-cfg="charity"></span>! 💛</p>
+        <div id="results" class="results" hidden>
+          <nav class="res-nav" id="resNav" aria-label="Sections"></nav>
+          <div id="winners">
+          <div class="res-win">
+            <p class="res-prize" data-t="prize_eye">🦅 Sharpest eye</p>
+            <p class="res-name" id="resEye"></p>
+            <p class="res-sub" id="resEyeSub"></p>
+          </div>
+          <div class="res-win">
+            <p class="res-prize" data-t="prize_por">🎨 Best self-portrait</p>
+            <p class="res-name" id="resPortrait"></p>
+            <p class="res-sub" id="resPortraitSub"></p>
+          </div>
+          </div>
+          <div id="facts" class="res-block" hidden><h2 class="res-h" id="factsH"></h2><div class="facts" id="factsGrid"></div></div>
+          <div id="mixups" class="res-block" hidden><h2 class="res-h" id="mixH"></h2><p class="muted small" id="mixLegend"></p><div class="mix-wrap"><svg id="mixSvg" class="mix-svg" role="img" aria-labelledby="mixH"></svg></div><p class="mix-note" id="mixNote" aria-live="polite"></p><h3 class="res-h" id="mixTopH"></h3><div class="rv-grid" id="mixTop"></div></div>
+          <div id="myLinks" class="res-block" hidden><h2 class="res-h" id="myLinksH"></h2><div class="rv-grid" id="myLinksGrid"></div></div>
+          <div class="res-tables" id="rankings">
+            <div>
+              <h2 class="res-h" data-t="rank_eye">Sharpest eye · ranking</h2>
+              <table class="res-table"><thead data-t="th_eye"><tr><th>#</th><th>Name</th><th>Right</th><th>Time</th></tr></thead><tbody id="resEyeRows"></tbody></table>
+            </div>
+            <div>
+              <h2 class="res-h" data-t="rank_por">Best self-portrait · ranking</h2>
+              <table class="res-table"><thead data-t="th_por"><tr><th>#</th><th>Name</th><th>Recognised</th><th>Bonus</th><th>Points</th></tr></thead><tbody id="resPortraitRows"></tbody></table>
+            </div>
+          </div>
+        </div>
+        <div id="reveal" class="res-block" hidden><h2 class="res-h" id="revealH"></h2><p class="muted small" id="revealNote" hidden></p><div class="rv-grid" id="revealGrid"></div></div>
+        <div id="decoys" class="res-block" hidden><h2 class="res-h" id="decoysH"></h2><div class="rv-grid decoy-grid" id="decoysGrid"></div></div>
+        <p class="muted small" id="resLoading" data-t="res_loading">Loading the results…</p>
+        <div class="row center-row" id="resLogin" hidden><button class="btn secondary" id="resLoginBtn" type="button" data-t="res_login">Log in to see your own score</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- enlarged view: one picture, or a drawing and a face side by side -->
+  <dialog class="zoom" id="zoom" aria-labelledby="zoomTitle">
+    <div class="zoom-head">
+      <h2 id="zoomTitle"></h2>
+      <button class="zoom-x" id="zoomClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="zoom-body">
+      <button class="zoom-nav" id="zoomPrev" type="button" aria-label="Previous">‹</button>
+      <div class="zoom-pics" id="zoomPics"></div>
+      <button class="zoom-nav" id="zoomNext" type="button" aria-label="Next">›</button>
+    </div>
+    <div class="zoom-foot">
+      <span class="muted small" id="zoomNote"></span>
+      <button class="btn primary" id="zoomAct" type="button" hidden></button>
+    </div>
+  </dialog>
+
+  <dialog class="reopen gate" id="gate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle" data-t="gate_h">⏱ Open again = your clock runs again</h2>
+    <p data-t="gate_p1">Your time stopped at <b class="t-old" id="gateFrom"></b> when you pressed <b>I'm done</b>.</p>
+    <p data-t="gate_p2">If you open your links again, <b>even just to look</b>, your clock runs on until you press <b>I'm done</b> again: your time becomes at least <b class="t-new" id="gateTo"></b>, and it keeps growing.</p>
+    <div class="reopen-btns">
+      <button class="btn secondary" id="gateStay" type="button" data-t="gate_stay">Keep my time</button>
+      <button class="btn primary" id="gateGo" type="button" data-t="gate_go">Open anyway, restart my clock</button>
+    </div>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

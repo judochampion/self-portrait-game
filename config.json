@@ -1,0 +1,17 @@
+{
+  "title": "Self Portrait For Charity",
+  "company": "Example Company",
+  "charity": "the Example Charity",
+  "language": "en",
+  "opensAt": "2027-03-19T08:00:00+01:00",
+  "closesAt": "2027-03-19T16:00:00+01:00",
+  "resultsNeedCode": true,
+  "url": "https://your-game.example.com",
+  "organiser": "Your Name",
+  "sheet": {
+    "price": "€5",
+    "getSheet": "at reception",
+    "handIn": "in the shoebox at reception",
+    "handInBy": "Friday 12 March, 5 pm"
+  }
+}

@@ -1,0 +1,26 @@
+/* Printable A4 pages: /sheet and /poster. The frame on the sheet is exactly 15 x 15 cm inside the line. */
+@page { size: A4; margin: 0; }
+html, body { margin: 0; background: #fff; color: #141414; font-family: 'Inter', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; box-sizing: border-box; padding: 16mm 30mm 0; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+h1 { font: 400 25pt/1.05 'Permanent Marker', cursive; margin: 0; }
+.rules { font: 400 13.5pt/1.25 'Patrick Hand', cursive; margin: 4mm 0 0; color: #333; }
+.rules b { font-weight: 400; color: #141414; text-decoration: underline; text-underline-offset: 2px; }
+.frame { width: 150mm; height: 150mm; box-sizing: content-box; border: .6mm solid #141414; margin: 7mm 0 0 -.6mm; position: relative; }
+.frame span { position: absolute; right: 1.5mm; bottom: 1mm; font: 400 9pt/1 'Patrick Hand', cursive; color: #777; }
+.name { display: flex; align-items: flex-end; gap: 3mm; margin-top: 9mm; font: 400 17pt/1 'Patrick Hand', cursive; }
+.name i { flex: 1; border-bottom: .4mm solid #141414; height: 7mm; }
+.tick { display: flex; gap: 4mm; align-items: flex-start; margin-top: 6mm; font: 400 13pt/1.25 'Patrick Hand', cursive; }
+.tick i { flex: none; width: 6mm; height: 6mm; border: .5mm solid #141414; border-radius: 1mm; }
+.bottom { position: absolute; left: 30mm; right: 30mm; bottom: 12mm; font: 400 14pt/1.25 'Patrick Hand', cursive; }
+.bottom p { margin: 0; }
+.fair { font: 400 15pt/1.2 'Permanent Marker', cursive; margin: 0 0 2mm !important; }
+.poster { padding: 22mm 20mm 0; }
+.poster h1 { font-size: 44pt; }
+.poster .sub { font: 400 21pt/1.25 'Patrick Hand', cursive; margin: 6mm 0 10mm; }
+.poster ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.poster li { counter-increment: s; position: relative; padding: 0 0 8mm 22mm; font: 400 19pt/1.3 'Patrick Hand', cursive; min-height: 15mm; }
+.poster li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 14mm; height: 14mm; border: .8mm solid #141414; border-radius: 4mm 2mm 5mm 2mm; background: #FFC93C; display: grid; place-items: center; font: 400 21pt/1 'Permanent Marker', cursive; }
+.poster .when { border: 1mm solid #141414; border-radius: 5mm 3mm 6mm 3mm; padding: 6mm 8mm; font: 400 20pt/1.3 'Patrick Hand', cursive; margin-top: 2mm; }
+.poster .cause { position: absolute; left: 20mm; right: 20mm; bottom: 18mm; font: 400 21pt/1.2 'Permanent Marker', cursive; }
+@media screen { body { background: #e5e7eb; } .page { background: #fff; margin: 10mm auto; box-shadow: 0 4px 20px rgba(0,0,0,.15); } }
