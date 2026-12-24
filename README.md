@@ -61,6 +61,8 @@ The first time, let it create a new project. To test first, build with `npm run 
 
 Answers are stored in Frankfurt. The game's code runs with the photos in Netlify's default region, which is in the United States unless you pay for a plan where you can choose. If that's a problem for you, use your own server.
 
+This route was tested against a local copy of Netlify's storage, not yet on a live Netlify site. If something fails, please open an issue.
+
 Never connect a repository that contains `input/` or `private/`. Git ignores both folders, so keep it that way.
 
 ## How it stays fair and private
